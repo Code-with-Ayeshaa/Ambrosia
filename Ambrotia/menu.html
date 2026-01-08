@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - Ambrosia </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i>+88-02-333313576 +88-02-333313460</div>
+        <div><i class="fas fa-clock"></i> Open: 11:00 AM - 11:00 PM</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html" class="logo"><img src="./images/Ambrosia_small_logo.png" alt=""></span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+		<a href="book-now.html">Book Now</a>
+            </nav>
+            <div class="cart-icon" id="cartToggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Hero -->
+    <section class="menu-hero">
+        <h1>Our Delicious Menu</h1>
+        <p>Explore our wide selection of Continental, Bangladeshi, Chinese, and Thai dishes crafted with passion and the finest ingredients</p>
+    </section>
+
+    <!-- Menu Container -->
+    <div class="menu-container">
+        <div class="menu-header">
+            <h2>Have a Great Journey of Food!</h2>
+            <p>From traditional Bangladeshi favorites to exotic continental dishes, our menu offers something for every palate</p>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-bar" id="searchBar" placeholder="Search for your favorite dish...">
+        </div>
+        
+        <!-- Category Filter -->
+        <div class="category-filter">
+            <button class="filter-btn active" data-category="all">
+                <i class="fas fa-utensils"></i> All Items
+            </button>
+            <button class="filter-btn" data-category="continental">
+                <i class="fas fa-globe-europe"></i> Continental
+            </button>
+            <button class="filter-btn" data-category="bangladeshi">
+                <i class="fas fa-flag"></i> Bangladeshi
+            </button>
+            <button class="filter-btn" data-category="chinese">
+                <i class="fas fa-dragon"></i> Chinese
+            </button>
+            <button class="filter-btn" data-category="thai">
+                <i class="fas fa-pepper-hot"></i> Thai
+            </button>
+            <button class="filter-btn" data-category="vegetarian">
+                <i class="fas fa-leaf"></i> Vegetarian
+            </button>
+            <button class="filter-btn" data-category="specials">
+                <i class="fas fa-star"></i> Specials
+            </button>
+        </div>
+        
+        <!-- Menu Grid -->
+        <div id="menuGrid">
+            <!-- Menu items will be dynamically inserted here -->
+        </div>
+        
+        <!-- Special Offers -->
+        <div class="special-offers">
+            <div class="offer-content">
+                <h3>Weekend Special Offer!</h3>
+                <p>Get 20% off on all orders above ৳1000. Valid every Friday, Saturday & Sunday.</p>
+                <div class="offer-code">Use Code: <strong>AMBROSIA20</strong></div>
+            </div>
+            <button class="order-now-btn" onclick="window.location.href='index.html#menu'">Order Now</button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items appear here -->
+            <p style="text-align: center; margin-top: 50px; color: #888;">Your cart is empty</p>
+        </div>
+        <div class="cart-total">Total: ৳<span id="cartTotal">0</span></div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Ambrosia Express</h3>
+                <p>Bringing the authentic taste of Ambrosia Restaurant directly to you. Order your favorite Continental, Bangladeshi, Chinese, and Thai dishes online.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact & Location</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong.</p>
+                <p><i class="fas fa-phone"></i> +880 31 2513676, 2513460</p>
+                <p><i class="fas fa-clock"></i> Open Daily: 11:00 AM - 11:00 PM</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <p><a href="index.html" style="color: white; text-decoration: none;">Home</a></p>
+                <p><a href="menu.html" style="color: white; text-decoration: none;">Menu</a></p>
+                <p><a href="about.html" style="color: white; text-decoration: none;">About Us</a></p>
+                <p><a href="index.html#contact" style="color: white; text-decoration: none;">Contact</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; @2026 Ambrosia Restaurant Ltd. All rights reserved by Ayesha. | Have a great journey of food!</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== MENU DATA ==========
+        const menuData = [
+            // Continental Dishes
+            { id: 1, name: "Beef Steak", category: "continental", price: 850, desc: "Juicy grilled beef steak with pepper sauce, mashed potatoes and seasonal vegetables.", img: "images/beef-stick.webp", rating: 4.8, type: "nonveg", popular: true },
+            { id: 2, name: "Grilled Fish", category: "continental", price: 650, desc: "Fresh fish fillet grilled with herbs and served with lemon butter sauce.", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.5, type: "nonveg", popular: false },
+            { id: 3, name: "Club Sandwich", category: "continental", price: 280, desc: "Triple decker sandwich with chicken, bacon, lettuce, tomato and mayo.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.3, type: "nonveg", popular: true },
+            { id: 4, name: "Chicken Caesar Salad", category: "continental", price: 320, desc: "Fresh romaine lettuce with grilled chicken, parmesan cheese and Caesar dressing.", img: "https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.4, type: "nonveg", popular: false },
+            { id: 5, name: "Mushroom Risotto", category: "continental", price: 420, desc: "Creamy arborio rice with wild mushrooms, parmesan and white wine.", img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.6, type: "vegetarian", popular: true },
+            
+            // Bangladeshi Dishes
+            { id: 6, name: "Chicken Biryani", category: "bangladeshi", price: 320, desc: "Aromatic basmati rice with tender chicken pieces, spices and boiled egg.", img: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.9, type: "nonveg", popular: true },
+            { id: 7, name: "Hilsa Fish Curry", category: "bangladeshi", price: 550, desc: "National fish cooked in mustard sauce with traditional spices and green chilies.", img: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.7, type: "nonveg", popular: true },
+            { id: 8, name: "Beef Kacchi Biryani", category: "bangladeshi", price: 480, desc: "Layered marinated beef with fragrant rice, slow-cooked in traditional style.", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.8, type: "nonveg", popular: false },
+            { id: 9, name: "Panta Ilish", category: "bangladeshi", price: 380, desc: "Fermented rice served with fried hilsa fish, a traditional Bengali delicacy.", img: "https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.5, type: "nonveg", popular: false },
+            { id: 10, name: "Vegetable Khichuri", category: "bangladeshi", price: 220, desc: "Comfort food made with rice, lentils and vegetables, served with pickles.", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.4, type: "vegetarian", popular: true },
+            
+            // Chinese Dishes
+            { id: 11, name: "Sweet & Sour Chicken", category: "chinese", price: 380, desc: "Crispy chicken tossed in tangy sweet and sour sauce with bell peppers.", img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.6, type: "nonveg", popular: true },
+            { id: 12, name: "Fried Rice Combo", category: "chinese", price: 450, desc: "Fried rice with mixed vegetables, prawn, chicken and egg.", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.5, type: "nonveg", popular: false },
+            { id: 13, name: "Chow Mein", category: "chinese", price: 320, desc: "Stir-fried noodles with vegetables, chicken, and soy sauce.", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.4, type: "nonveg", popular: true },
+            { id: 14, name: "Manchurian Chicken", category: "chinese", price: 400, desc: "Chicken balls in spicy Manchurian sauce with spring onions.", img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.7, type: "nonveg", popular: false },
+            { id: 15, name: "Vegetable Spring Rolls", category: "chinese", price: 180, desc: "Crispy rolls filled with mixed vegetables, served with sweet chili sauce.", img: "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.3, type: "vegetarian", popular: true },
+            
+            // Thai Dishes
+            { id: 16, name: "Green Thai Curry", category: "thai", price: 420, desc: "Spicy green curry with coconut milk, bamboo shoots, chicken and basil.", img: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.8, type: "nonveg", popular: true },
+            { id: 17, name: "Tom Yum Soup", category: "thai", price: 350, desc: "Hot and sour soup with shrimp, lemongrass, galangal and mushrooms.", img: "https://images.unsplash.com/photo-1552465011-b4e30bf7349d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.6, type: "nonveg", popular: false },
+            { id: 18, name: "Pad Thai", category: "thai", price: 400, desc: "Stir-fried rice noodles with tofu, shrimp, bean sprouts and peanuts.", img: "https://images.unsplash.com/photo-1559314809-2b99056a8c4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.7, type: "nonveg", popular: true },
+            { id: 19, name: "Thai Red Curry", category: "thai", price: 420, desc: "Rich red curry with coconut milk, bamboo shoots, and your choice of protein.", img: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.5, type: "nonveg", popular: false },
+            { id: 20, name: "Mango Sticky Rice", category: "thai", price: 220, desc: "Sweet dessert of sticky rice with fresh mango and coconut milk.", img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.8, type: "vegetarian", popular: true },
+            
+            // Specials
+            { id: 21, name: "Ambrosia Special Platter", category: "specials", price: 1200, desc: "Chef's special platter featuring our best dishes from all cuisines.", img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.9, type: "nonveg", popular: true },
+            { id: 22, name: "Seafood Feast", category: "specials", price: 1500, desc: "Assortment of prawns, fish, crab and lobster prepared in different styles.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.8, type: "nonveg", popular: false },
+            { id: 23, name: "Vegetarian Delight", category: "specials", price: 680, desc: "A complete vegetarian meal with dishes from all cuisines.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80", rating: 4.7, type: "vegetarian", popular: true },
+        ];
+
+        // ========== STATE VARIABLES ==========
+        let cart = JSON.parse(localStorage.getItem('ambrosiaCart')) || [];
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // ========== INITIALIZE PAGE ==========
+        function initPage() {
+            renderMenuByCategory();
+            updateCartUI();
+            setupEventListeners();
+        }
+
+        // ========== RENDER MENU ==========
+        function renderMenuByCategory() {
+            const container = document.getElementById('menuGrid');
+            container.innerHTML = '';
+            
+            // Filter by category
+            let filtered = currentCategory === 'all' 
+                ? menuData 
+                : menuData.filter(item => item.category === currentCategory);
+            
+            // Filter by search term
+            if (currentSearch.trim() !== '') {
+                const searchTerm = currentSearch.toLowerCase();
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm) || 
+                    item.desc.toLowerCase().includes(searchTerm) ||
+                    item.category.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Group by category for display
+            const categories = [...new Set(filtered.map(item => item.category))];
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; grid-column: 1/-1;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--gray); margin-bottom: 10px;">No items found</h3>
+                        <p>Try searching for something else or browse all categories</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Render each category section
+            categories.forEach(category => {
+                const categoryItems = filtered.filter(item => item.category === category);
+                const categoryName = getCategoryName(category);
+                const categoryIcon = getCategoryIcon(category);
+                
+                const categorySection = document.createElement('div');
+                categorySection.className = 'menu-category';
+                categorySection.innerHTML = `
+                    <h3 class="category-title">
+                        <i class="${categoryIcon}"></i> ${categoryName}
+                    </h3>
+                    <div class="menu-grid">
+                        ${categoryItems.map(item => createMenuItemHTML(item)).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(categorySection);
+            });
+            
+            // Add event listeners to "Add to Cart" buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.closest('button').dataset.id);
+                    addToCart(id);
+                });
+            });
+        }
+
+        function createMenuItemHTML(item) {
+            const isInCart = cart.some(cartItem => cartItem.id === item.id);
+            return `
+                <div class="menu-item-card">
+                    <div class="item-image" style="background-image: url('${item.img}')">
+                        ${item.popular ? '<div class="item-badge"><i class="fas fa-fire"></i> Popular</div>' : ''}
+                        <div class="item-badge ${item.type === 'vegetarian' ? 'veg-badge' : 'nonveg-badge'}">
+                            <i class="fas fa-${item.type === 'vegetarian' ? 'leaf' : 'drumstick-bite'}"></i> 
+                            ${item.type === 'vegetarian' ? 'Veg' : 'Non-Veg'}
+                        </div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">${item.name}</h3>
+                            <div class="item-price">৳${item.price}</div>
+                        </div>
+                        <p class="item-desc">${item.desc}</p>
+                        <div class="item-footer">
+                            <div class="item-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                            <button class="add-to-cart-btn ${isInCart ? 'added' : ''}" data-id="${item.id}">
+                                <i class="fas fa-${isInCart ? 'check' : 'shopping-cart'}"></i>
+                                ${isInCart ? 'Added' : 'Add to Cart'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'all': 'All Items',
+                'continental': 'Continental Cuisine',
+                'bangladeshi': 'Bangladeshi Specialties',
+                'chinese': 'Chinese Delights',
+                'thai': 'Thai Cuisine',
+                'vegetarian': 'Vegetarian Options',
+                'specials': 'Chef Specials'
+            };
+            return names[category] || category;
+        }
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'all': 'fas fa-utensils',
+                'continental': 'fas fa-globe-europe',
+                'bangladeshi': 'fas fa-flag',
+                'chinese': 'fas fa-dragon',
+                'thai': 'fas fa-pepper-hot',
+                'vegetarian': 'fas fa-leaf',
+                'specials': 'fas fa-star'
+            };
+            return icons[category] || 'fas fa-utensils';
+        }
+
+        // ========== CART FUNCTIONS ==========
+        function addToCart(itemId) {
+            const item = menuData.find(i => i.id === itemId);
+            const existing = cart.find(i => i.id === itemId);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartUI();
+            renderMenuByCategory(); // Update button states
+            showNotification(`${item.name} added to cart!`);
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            saveCart();
+            updateCartUI();
+            renderMenuByCategory(); // Update button states
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 1) removeFromCart(itemId);
+                else saveCart();
+                updateCartUI();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('ambrosiaCart', JSON.stringify(cart));
+        }
+
+        function calculateTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // ========== UPDATE CART UI ==========
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            // Update cart items
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align: center; margin-top: 50px; color: #888;">Your cart is empty</p>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>৳${item.price} × ${item.quantity} = ৳${item.price * item.quantity}</p>
+                            <div class="cart-item-controls">
+                                <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                                <button onclick="removeFromCart(${item.id})" style="margin-left: 15px; color: #ff4444;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update total
+            document.getElementById('cartTotal').textContent = calculateTotal();
+        }
+
+        // ========== NOTIFICATION ==========
+        function showNotification(msg) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+                background: var(--primary); color: white; padding: 15px 25px;
+                border-radius: 50px; z-index: 3000; font-weight: bold;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: fadeInOut 3s;
+            `;
+            notification.textContent = msg;
+            document.body.appendChild(notification);
+            
+            // Add CSS animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInOut {
+                    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+                    15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                    85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                    100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            setTimeout(() => notification.remove(), 3000);
+            setTimeout(() => style.remove(), 3000);
+        }
+
+        // ========== EVENT LISTENERS SETUP ==========
+        function setupEventListeners() {
+            // Category filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                    renderMenuByCategory();
+                });
+            });
+            
+            // Search functionality
+            const searchBar = document.getElementById('searchBar');
+            let searchTimeout;
+            searchBar.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    currentSearch = this.value;
+                    renderMenuByCategory();
+                }, 300);
+            });
+            
+            // Cart toggle
+            document.getElementById('cartToggle').addEventListener('click', () => {
+                document.getElementById('cartSidebar').classList.add('open');
+            });
+            
+            document.getElementById('closeCart').addEventListener('click', () => {
+                document.getElementById('cartSidebar').classList.remove('open');
+            });
+            
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('Your cart is empty. Add some items first!');
+                    return;
+                }
+                document.getElementById('cartSidebar').classList.remove('open');
+                // In a real app, this would redirect to checkout
+                alert(`Redirecting to checkout with ${cart.length} items. Total: ৳${calculateTotal()}`);
+                // window.location.href = 'checkout.html';
+            });
+        }
+
+        // ========== INITIALIZE ON LOAD ==========
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>

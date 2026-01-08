@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Ambrosia Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+    <style>
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 5%;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            padding: 15px 5%;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+
+  
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: var(--dark);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Services Hero */
+        .services-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .services-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .services-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        .section-title.center {
+            text-align: center;
+        }
+        
+        .section-title.center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            color: #444;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Services Categories */
+        .services-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-icon {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .category-icon:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(197, 45, 47, 0.8);
+        }
+        
+        .category-icon i {
+            font-size: 4rem;
+            color: white;
+            z-index: 2;
+        }
+        
+        .category-content {
+            padding: 30px;
+        }
+        
+        .category-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .category-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list i {
+            color: var(--primary);
+        }
+        
+        /* Facilities Section */
+        .facilities-section {
+            background: #f9f9f9;
+            padding: 80px 5%;
+            margin: 60px 0;
+        }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .facility-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .facility-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .facility-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Capacity Table */
+        .capacity-section {
+            margin-bottom: 80px;
+        }
+        
+        .capacity-table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .capacity-table th {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .capacity-table td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .capacity-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .capacity-table tr:hover {
+            background: #fff8e1;
+        }
+        
+        .capacity-badge {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        /* Catering Services */
+        .catering-section {
+            margin-bottom: 80px;
+        }
+        
+        .catering-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .catering-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .catering-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .catering-details {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .catering-details h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        /* Booking CTA */
+        .booking-cta {
+            background: linear-gradient(to right, var(--primary), #d64548);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+        
+        .booking-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .booking-cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cta-button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background: #f9f9f9;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question {
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 5% 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-col p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .catering-content {
+                flex-direction: column;
+            }
+            
+            .capacity-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +880 31 2513676, 2513460</div>
+        <div><i class="fas fa-clock"></i> Open: 11:00 AM - 11:00 PM</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html" class="logo">Ambrosia<span>Express</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="cart-icon" id="cartToggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <h1>Our Premium Services</h1>
+        <p>Discover the comprehensive range of services and facilities that make Ambrosia Restaurant Chittagong's premier dining and event destination</p>
+    </section>
+
+    <!-- Main Services Content -->
+    <div class="services-container">
+        <h2 class="section-title center">Complete Hospitality Solutions</h2>
+        <p class="intro-text">
+            Ambrosia Restaurant offers excellent facilities for arranging different types of programs for 500-700 people, meetings, and conferences besides individual lunch/dinner arrangements. Our commitment to excellence ensures every event is memorable.
+        </p>
+        
+        <!-- Services Categories -->
+        <div class="services-categories">
+            <!-- Dining & Events -->
+            <div class="category-card">
+                <div class="category-icon" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="category-content">
+                    <h3>Dining & Events</h3>
+                    <p>Experience exceptional dining and event hosting with our premium facilities</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Three exclusive decorative dining halls</li>
+                        <li><i class="fas fa-check-circle"></i> Luxury room with 10-12 person capacity</li>
+                        <li><i class="fas fa-check-circle"></i> Exclusive karaoke room with fine facilities</li>
+                        <li><i class="fas fa-check-circle"></i> 500 person sitting lunch/dinner and buffet service</li>
+                        <li><i class="fas fa-check-circle"></i> 700 person standing lunch/dinner capacity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Business Facilities -->
+            <div class="category-card">
+                <div class="category-icon" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="category-content">
+                    <h3>Business Facilities</h3>
+                    <p>Professional meeting and conference facilities equipped for success</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> 150 and 50 person capacity individual halls for meetings</li>
+                        <li><i class="fas fa-check-circle"></i> Conference facilities with premium amenities</li>
+                        <li><i class="fas fa-check-circle"></i> Audio visual equipment including TV, OHP</li>
+                        <li><i class="fas fa-check-circle"></i> High-speed internet connectivity</li>
+                        <li><i class="fas fa-check-circle"></i> Professional support staff</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Catering Services -->
+            <div class="category-card">
+                <div class="category-icon" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="category-content">
+                    <h3>Catering Services</h3>
+                    <p>Bring the Ambrosia experience to your preferred location with our catering services</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> All kinds of outside catering services</li>
+                        <li><i class="fas fa-check-circle"></i> Take away lunch boxes</li>
+                        <li><i class="fas fa-check-circle"></i> Customized menu planning</li>
+                        <li><i class="fas fa-check-circle"></i> Professional setup and service staff</li>
+                        <li><i class="fas fa-check-circle"></i> Delivery to your location</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Facilities Section -->
+        <section class="facilities-section">
+            <h2 class="section-title center">Our Premium Facilities</h2>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3>Secure Parking</h3>
+                    <p>Individual parking area with security for your convenience and safety</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Kids Entertainment</h3>
+                    <p>Dedicated area with entertainment options to keep young guests engaged</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Karaoke Room</h3>
+                    <p>Exclusive sound-proof karaoke room with modern equipment and song library</p>
+                </div>
+                
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>High-Speed WiFi</h3>
+                    <p>Complimentary high-speed internet access throughout the premises</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Capacity Table -->
+        <section class="capacity-section">
+            <h2 class="section-title">Venue Capacity</h2>
+            <p style="margin-bottom: 30px; color: #666;">Our versatile spaces can accommodate events of all sizes with complete facilities</p>
+            
+            <table class="capacity-table">
+                <thead>
+                    <tr>
+                        <th>Event Type</th>
+                        <th>Venue</th>
+                        <th>Capacity</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Grand Banquet</td>
+                        <td>Main Dining Hall</td>
+                        <td><span class="capacity-badge">500 Persons</span></td>
+                        <td>Weddings, Large Parties</td>
+                    </tr>
+                    <tr>
+                        <td>Standing Reception</td>
+                        <td>Combined Halls</td>
+                        <td><span class="capacity-badge">700 Persons</span></td>
+                        <td>Cocktail Parties, Networking</td>
+                    </tr>
+                    <tr>
+                        <td>Corporate Conference</td>
+                        <td>Conference Hall</td>
+                        <td><span class="capacity-badge">150 Persons</span></td>
+                        <td>Meetings, Seminars</td>
+                    </tr>
+                    <tr>
+                        <td>Board Meeting</td>
+                        <td>Executive Room</td>
+                        <td><span class="capacity-badge">50 Persons</span></td>
+                        <td>Executive Meetings, Presentations</td>
+                    </tr>
+                    <tr>
+                        <td>Private Dining</td>
+                        <td>Luxury Room</td>
+                        <td><span class="capacity-badge">12 Persons</span></td>
+                        <td>Family Events, Business Dinners</td>
+                    </tr>
+                    <tr>
+                        <td>Entertainment</td>
+                        <td>Karaoke Room</td>
+                        <td><span class="capacity-badge">15 Persons</span></td>
+                        <td>Private Parties, Celebrations</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- Catering Services Detail -->
+        <section class="catering-section">
+            <h2 class="section-title">Outside Catering Services</h2>
+            <div class="catering-content">
+                <div class="catering-image">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Catering Service">
+                </div>
+                <div class="catering-details">
+                    <h3>Bring Ambrosia to Your Location</h3>
+                    <p>Our professional catering service brings the authentic Ambrosia dining experience to your home, office, or event venue. We handle everything from menu planning to setup and service.</p>
+                    
+                    <ul class="service-list" style="margin-top: 20px;">
+                        <li><i class="fas fa-check-circle"></i> <strong>Complete Event Catering:</strong> Full-service catering for weddings, corporate events, and private parties</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Office Lunches:</strong> Regular or one-time catering for corporate offices and meetings</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Home Delivery:</strong> Premium lunch boxes and family meals delivered to your doorstep</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Custom Menus:</strong> Tailored menus to match your event theme and guest preferences</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Professional Staff:</strong> Trained servers, chefs, and setup crew for seamless execution</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2 class="section-title center">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the maximum capacity for events at Ambrosia?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Ambrosia Restaurant can accommodate up to 700 persons for standing events and 500 persons for seated dining events. We have multiple halls that can be used separately or combined based on your requirements.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you provide audio-visual equipment for conferences?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we provide complete audio-visual equipment including high-definition TVs, overhead projectors (OHP), sound systems, microphones, and high-speed internet connectivity. Our technical staff will assist with setup and operation.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I book just the karaoke room without dining?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! Our exclusive karaoke room with fine facilities can be booked separately. It includes a modern sound system, large screen, and an extensive song library. Food and beverages can be ordered separately to the room.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What areas do you cover for outside catering?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We provide outside catering services throughout Chittagong and surrounding areas. For events beyond a certain distance, transportation charges may apply. Contact us with your location details for a precise quotation.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is parking available for guests?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we have an individual parking area with security surveillance that can accommodate a significant number of vehicles. Valet parking service is also available for special events upon request.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Booking CTA -->
+        <div class="booking-cta">
+            <h2>Ready to Plan Your Event?</h2>
+            <p>Contact our event planning team to discuss your requirements and get a customized proposal for your next event, meeting, or celebration.</p>
+            <button class="cta-button" onclick="window.location.href='book-now.html'">
+                <i class="fas fa-calendar-alt"></i> Book Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Ambrosia Restaurant</h3>
+                <p>Premier dining and event destination in Chittagong offering exceptional cuisine, comprehensive facilities, and professional services for all occasions.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact & Location</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong.</p>
+                <p><i class="fas fa-phone"></i> +880 31 2513676, 2513460</p>
+                <p><i class="fas fa-clock"></i> Open Daily: 11:00 AM - 11:00 PM</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <p><a href="index.html" style="color: white; text-decoration: none;">Home</a></p>
+                <p><a href="menu.html" style="color: white; text-decoration: none;">Menu</a></p>
+                <p><a href="about.html" style="color: white; text-decoration: none;">About Us</a></p>
+                <p><a href="services.html" style="color: white; text-decoration: none;">Services</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ambrosia Restaurant Ltd. All rights reserved. | Have a great journey of food!</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== INITIALIZE PAGE ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cart count
+            updateCartCount();
+            
+            // Setup FAQ functionality
+            setupFAQ();
+            
+            // Setup cart toggle
+            setupCartToggle();
+        });
+        
+        // ========== CART FUNCTIONS ==========
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('ambrosiaCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        function setupCartToggle() {
+            document.getElementById('cartToggle').addEventListener('click', function() {
+                // Redirect to main page with cart open
+                window.location.href = 'index.html#cart';
+            });
+        }
+        
+        // ========== FAQ FUNCTIONALITY ==========
+        function setupFAQ() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Open first FAQ by default
+            if (faqItems.length > 0) {
+                faqItems[0].classList.add('active');
+            }
+        }
+        
+        // ========== ANIMATIONS ==========
+        function setupAnimations() {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Observe facility cards
+            document.querySelectorAll('.facility-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        }
+        
+        // Initialize animations after page load
+        window.addEventListener('load', function() {
+            setTimeout(setupAnimations, 100);
+        });
+    </script>
+</body>
+</html>

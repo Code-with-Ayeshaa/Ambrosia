@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ambrosia Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #c52d2f;
+            --secondary: #f8b334;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --gray: #777;
+            --success: #4CAF50;
+        }
+        
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 5%;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            padding: 15px 5%;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+        }
+        
+        /* Contact Hero */
+        .contact-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Contact Container */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        .section-title.center {
+            text-align: center;
+        }
+        
+        .section-title.center:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+            color: #444;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        /* Contact Info Cards */
+        .contact-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .contact-card p {
+            color: var(--gray);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .contact-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: #a82527;
+            text-decoration: underline;
+        }
+        
+        /* Contact Form */
+        .contact-form-section {
+            background: #f9f9f9;
+            padding: 80px 5%;
+            margin: 60px 0;
+            border-radius: 20px;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .required:after {
+            content: '*';
+            color: var(--primary);
+            margin-left: 3px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 0;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .submit-btn:hover {
+            background: #a82527;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin-bottom: 80px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 500px;
+            position: relative;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 25px;
+            z-index: 10;
+        }
+        
+        .address-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .address-details h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .get-directions {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .get-directions:hover {
+            background: #e6a429;
+            transform: translateY(-3px);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background: #f9f9f9;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question {
+            color: var(--primary);
+        }
+        
+        /* Departments Section */
+        .departments-section {
+            margin-bottom: 80px;
+        }
+        
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .department-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .department-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        .department-card h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .department-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        /* Business Hours */
+        .hours-section {
+            background: #f9f9f9;
+            padding: 60px;
+            border-radius: 15px;
+            margin-bottom: 80px;
+        }
+        
+        .hours-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        
+        .hours-table th {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .hours-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hours-table tr:nth-child(even) {
+            background: white;
+        }
+        
+        .hours-table tr:hover {
+            background: #fff8e1;
+        }
+        
+        .open-badge {
+            background: var(--success);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .closed-badge {
+            background: #ff4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+        }
+        
+        .success-modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 40px;
+            transform: translateY(50px);
+            transition: transform 0.4s;
+            text-align: center;
+        }
+        
+        .success-modal.open .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 3rem;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .close-modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 5% 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-col p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+            
+            .address-info {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .hours-section {
+                padding: 40px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-hero {
+                padding: 60px 15px;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-container {
+                padding: 30px 15px;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .departments-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +880 31 2513676, 2513460</div>
+        <div><i class="fas fa-clock"></i> Open: 11:00 AM - 11:00 PM</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html" class="logo">Ambrosia<span>Express</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="book-now.html">Book Now</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <h1>Get In Touch</h1>
+        <p>We're here to help! Contact us for reservations, inquiries, or feedback. Our team is ready to assist you.</p>
+    </section>
+
+    <!-- Contact Container -->
+    <div class="contact-container">
+        <h2 class="section-title center">Connect With Ambrosia</h2>
+        <p class="intro-text">
+            Whether you have questions about our menu, want to plan an event, or just want to say hello, we'd love to hear from you. Choose your preferred way to connect with us.
+        </p>
+        
+        <!-- Contact Info Cards -->
+        <div class="contact-grid">
+            <!-- Phone Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>For immediate assistance or reservations</p>
+                <p><strong>Main Line:</strong> +880 31 2513676</p>
+                <p><strong>Alternate:</strong> +880 31 2513460</p>
+                <p><strong>Emergency:</strong> +880 1711-XXXXXX</p>
+                <a href="tel:+880312513676" class="contact-link">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+            
+            <!-- Email Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Us</h3>
+                <p>For inquiries, feedback, or detailed questions</p>
+                <p><strong>General:</strong> info@ambrosiabd.com</p>
+                <p><strong>Reservations:</strong> reservations@ambrosiabd.com</p>
+                <p><strong>Events:</strong> events@ambrosiabd.com</p>
+                <a href="mailto:info@ambrosiabd.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> Send Email
+                </a>
+            </div>
+            
+            <!-- Visit Card -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Come experience Ambrosia in person</p>
+                <p><strong>Address:</strong> Jibon Bima Bhaban, 1053</p>
+                <p>SK. Mujib Road, Agrabad</p>
+                <p>Chittagong, Bangladesh - 1212</p>
+                <a href="#map" class="contact-link">
+                    <i class="fas fa-directions"></i> Get Directions
+                </a>
+            </div>
+        </div>
+        
+        <!-- Contact Form Section -->
+        <section class="contact-form-section">
+            <div class="form-container">
+                <h2 class="form-title">Send Us a Message</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name" class="required">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="required">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="reservation">Table Reservation</option>
+                                <option value="event">Event Booking</option>
+                                <option value="catering">Catering Service</option>
+                                <option value="feedback">Feedback/Complaint</option>
+                                <option value="partnership">Business Partnership</option>
+                                <option value="career">Career Opportunity</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="message" class="required">Your Message</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Please write your message here..."></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="contact-pref">Preferred Contact Method</label>
+                            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="radio" id="pref-phone" name="contact-pref" value="phone" checked>
+                                    <label for="pref-phone" style="margin-bottom: 0;">Phone Call</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="radio" id="pref-email" name="contact-pref" value="email">
+                                    <label for="pref-email" style="margin-bottom: 0;">Email</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="radio" id="pref-whatsapp" name="contact-pref" value="whatsapp">
+                                    <label for="pref-whatsapp" style="margin-bottom: 0;">WhatsApp</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+        
+        <!-- Map Section -->
+        <section class="map-section" id="map">
+            <h2 class="section-title center">Find Our Location</h2>
+            <p class="intro-text" style="margin-bottom: 40px;">
+                Visit us at our conveniently located restaurant in the heart of Agrabad, Chittagong
+            </p>
+            
+            <div class="map-container">
+                <!-- Google Maps Embed -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.860614286032!2d91.82730977481057!3d22.321555041358335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd8b3f5b42ac7%3A0x14b98569e0c5e2c6!2sJiban%20Bima%20Bhaban%2C%20Chattogram!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                
+                <div class="map-overlay">
+                    <div class="address-info">
+                        <div class="address-details">
+                            <h3>Ambrosia Restaurant Ltd.</h3>
+                            <p>Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong, Bangladesh - 1212</p>
+                        </div>
+                        <button class="get-directions" id="getDirectionsBtn">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Departments Section -->
+        <section class="departments-section">
+            <h2 class="section-title center">Contact Specific Departments</h2>
+            <p class="intro-text" style="margin-bottom: 40px;">
+                For faster response, contact the appropriate department directly
+            </p>
+            
+            <div class="departments-grid">
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Reservations</h4>
+                    <p>For table bookings and restaurant reservations</p>
+                    <p><strong>Email:</strong> reservations@ambrosiabd.com</p>
+                    <p><strong>Phone:</strong> Ext. 101</p>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h4>Events & Catering</h4>
+                    <p>For event planning and catering services</p>
+                    <p><strong>Email:</strong> events@ambrosiabd.com</p>
+                    <p><strong>Phone:</strong> Ext. 102</p>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>Corporate Relations</h4>
+                    <p>For business partnerships and corporate accounts</p>
+                    <p><strong>Email:</strong> corporate@ambrosiabd.com</p>
+                    <p><strong>Phone:</strong> Ext. 103</p>
+                </div>
+                
+                <div class="department-card">
+                    <div class="department-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>Customer Service</h4>
+                    <p>For feedback, complaints, and general inquiries</p>
+                    <p><strong>Email:</strong> support@ambrosiabd.com</p>
+                    <p><strong>Phone:</strong> Ext. 104</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Business Hours -->
+        <section class="hours-section">
+            <div class="hours-container">
+                <h2 class="section-title center">Business Hours</h2>
+                <p class="intro-text" style="margin-bottom: 40px;">
+                    We're open every day to serve you. Different services may have different hours.
+                </p>
+                
+                <table class="hours-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Restaurant Hours</th>
+                            <th>Kitchen Hours</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>11:00 AM - 11:00 PM</td>
+                            <td>11:00 AM - 10:30 PM</td>
+                            <td><span class="open-badge">Open</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 10px;">
+                    <h4 style="margin-bottom: 15px; color: var(--dark);">Special Notes:</h4>
+                    <ul style="color: var(--gray); line-height: 1.7; padding-left: 20px;">
+                        <li>Last reservation for dining is accepted until 10:00 PM</li>
+                        <li>Takeaway orders accepted until 10:45 PM</li>
+                        <li>Event planning office hours: 9:00 AM - 7:00 PM (Monday-Saturday)</li>
+                        <li>Closed on national holidays (announced in advance)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2 class="section-title center">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How far in advance should I make a reservation?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        For regular dining, we recommend booking at least 24 hours in advance. For weekends, holidays, or special occasions, we suggest booking 3-7 days in advance. For large groups (8+ people) or private room bookings, please book at least one week in advance.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer vegetarian or vegan options?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we have a dedicated vegetarian section in our menu with numerous options. We also offer vegan dishes - please inform our staff about your dietary requirements when ordering. For special dietary needs (gluten-free, allergies, etc.), please notify us in advance so our chefs can prepare accordingly.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is parking available at the restaurant?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we have a dedicated parking area with security surveillance that can accommodate up to 50 vehicles. Valet parking service is available for special events upon request. Parking is complimentary for dining guests.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What payment methods do you accept?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We accept cash, credit/debit cards (Visa, MasterCard, American Express), mobile payments (bKash, Nagad, Rocket), and bank transfers for large events. For corporate accounts, we offer monthly billing with approved credit.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I host a private event at Ambrosia?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! We have multiple event spaces accommodating from 10 to 700 guests. Our event planning team can help you organize weddings, corporate events, birthday parties, and other special occasions. Contact our events department for customized packages and availability.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Message Sent Successfully!</h2>
+            <p>Thank you for contacting Ambrosia Restaurant. We have received your message and will respond within 24-48 hours.</p>
+            
+            <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <p style="margin: 0; font-weight: 600; color: var(--dark);">Reference ID: <span id="referenceId" style="color: var(--primary);">AMB-CONTACT-XXXXX</span></p>
+            </div>
+            
+            <p>For urgent matters, please call us directly at +880 31 2513676.</p>
+            
+            <button class="close-modal-btn" id="closeModalBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Ambrosia Restaurant</h3>
+                <p>Premier dining and event destination in Chittagong offering exceptional cuisine, comprehensive facilities, and professional services for all occasions.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Contact</h3>
+                <p><i class="fas fa-phone"></i> +880 31 2513676, 2513460</p>
+                <p><i class="fas fa-envelope"></i> info@ambrosiabd.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Jibon Bima Bhaban, Agrabad, Chittagong</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <p><a href="index.html" style="color: white; text-decoration: none;">Home</a></p>
+                <p><a href="menu.html" style="color: white; text-decoration: none;">Menu</a></p>
+                <p><a href="book-now.html" style="color: white; text-decoration: none;">Book Now</a></p>
+                <p><a href="contact.html" style="color: white; text-decoration: none;">Contact</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ambrosia Restaurant Ltd. All rights reserved. | Have a great journey of food!</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== INITIALIZE PAGE ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize FAQ functionality
+            setupFAQ();
+            
+            // Initialize form submission
+            setupContactForm();
+            
+            // Initialize directions button
+            document.getElementById('getDirectionsBtn').addEventListener('click', openDirections);
+            
+            // Initialize modal close
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            
+            // Close modal when clicking outside
+            document.getElementById('successModal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+        });
+        
+        // ========== FAQ FUNCTIONALITY ==========
+        function setupFAQ() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Open first FAQ by default
+            if (faqItems.length > 0) {
+                faqItems[0].classList.add('active');
+            }
+        }
+        
+        // ========== CONTACT FORM ==========
+        function setupContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (validateContactForm()) {
+                    submitContactForm();
+                }
+            });
+        }
+        
+        function validateContactForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            
+            // Reset previous error styles
+            const inputs = document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea');
+            inputs.forEach(input => {
+                input.style.borderColor = '#eee';
+            });
+            
+            let isValid = true;
+            
+            // Validate name
+            if (name === '') {
+                document.getElementById('name').style.borderColor = 'var(--primary)';
+                isValid = false;
+            }
+            
+            // Validate email
+            if (email === '' || !validateEmail(email)) {
+                document.getElementById('email').style.borderColor = 'var(--primary)';
+                isValid = false;
+            }
+            
+            // Validate phone
+            if (phone === '' || !validatePhone(phone)) {
+                document.getElementById('phone').style.borderColor = 'var(--primary)';
+                isValid = false;
+            }
+            
+            // Validate subject
+            if (subject === '') {
+                document.getElementById('subject').style.borderColor = 'var(--primary)';
+                isValid = false;
+            }
+            
+            // Validate message
+            if (message === '') {
+                document.getElementById('message').style.borderColor = 'var(--primary)';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function submitContactForm() {
+            // Generate reference ID
+            const refId = 'AMB-CONTACT-' + new Date().getTime().toString().slice(-8);
+            document.getElementById('referenceId').textContent = refId;
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                contactPref: document.querySelector('input[name="contact-pref"]:checked').value,
+                referenceId: refId,
+                submittedAt: new Date().toISOString()
+            };
+            
+            // Save to localStorage (in real app, send to server)
+            saveContactToStorage(formData);
+            
+            // Show success modal
+            showModal();
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            console.log('Contact form submitted:', formData);
+        }
+        
+        function saveContactToStorage(contactData) {
+            // Get existing contacts from localStorage
+            const contacts = JSON.parse(localStorage.getItem('ambrosiaContacts')) || [];
+            
+            // Add new contact
+            contacts.push(contactData);
+            
+            // Save back to localStorage
+            localStorage.setItem('ambrosiaContacts', JSON.stringify(contacts));
+            
+            // Log success
+            console.log('Contact saved to localStorage. Total contacts:', contacts.length);
+        }
+        
+        // ========== VALIDATION HELPERS ==========
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const re = /^[0-9+\-\s()]{10,}$/;
+            return re.test(phone);
+        }
+        
+        // ========== DIRECTIONS FUNCTION ==========
+        function openDirections() {
+            const address = encodeURIComponent('Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong, Bangladesh');
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${address}`;
+            window.open(url, '_blank');
+        }
+        
+        // ========== MODAL FUNCTIONS ==========
+        function showModal() {
+            document.getElementById('successModal').classList.add('open');
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('open');
+        }
+        
+        // ========== ANIMATIONS ==========
+        function setupAnimations() {
+            // Animate contact cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe contact cards
+            document.querySelectorAll('.contact-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Observe department cards
+            document.querySelectorAll('.department-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        }
+        
+        // Initialize animations after page load
+        window.addEventListener('load', function() {
+            setTimeout(setupAnimations, 100);
+        });
+    </script>
+</body>
+</html>

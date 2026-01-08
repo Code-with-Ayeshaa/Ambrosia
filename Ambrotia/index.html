@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambrosia - Order Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +880 31 2513676, 2513460</div>
+        <div><i class="fas fa-clock"></i> Open: 11:00 AM - 11:00 PM</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">Ambrosia<span>Express</span></div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="About.html">About Us</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+		<a href="book-now.html">Book Now</a>
+            </nav>
+            <div class="cart-icon" id="cartToggle">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Have a great journey of food!</h1>
+        <p>Order delicious Continental, Bangladeshi, Chinese, and Thai cuisine directly from Ambrosia Restaurant. Fast delivery to your doorstep.</p>
+        <button class="order-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        <div class="categories">
+            <button class="cat-btn active" data-category="all">All</button>
+            <button class="cat-btn" data-category="continental">Continental</button>
+            <button class="cat-btn" data-category="bangladeshi">Bangladeshi</button>
+            <button class="cat-btn" data-category="chinese">Chinese</button>
+            <button class="cat-btn" data-category="thai">Thai</button>
+        </div>
+        <div class="menu-grid" id="menuContainer">
+            <!-- Menu items are dynamically inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Cart items appear here -->
+            <p style="text-align: center; margin-top: 50px; color: #888;">Your cart is empty</p>
+        </div>
+        <div class="cart-total">Total: ৳<span id="cartTotal">0</span></div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Order</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <p>Delivery to: <strong>Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong</strong></p>
+            <p style="margin-bottom: 25px;">Total Amount: ৳<span id="modalTotal">0</span></p>
+            
+            <h3>Select Payment Method</h3>
+            <div class="payment-option" data-method="cash">
+                <i class="fas fa-money-bill-wave"></i>
+                <div>
+                    <h4>Cash on Delivery</h4>
+                    <p>Pay when you receive your order</p>
+                </div>
+            </div>
+            <div class="payment-option" data-method="card">
+                <i class="fas fa-credit-card"></i>
+                <div>
+                    <h4>Credit/Debit Card</h4>
+                    <p>Pay securely online</p>
+                </div>
+            </div>
+            <div class="payment-option" data-method="mobile">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <h4>Mobile Payment</h4>
+                    <p>bKash, Nagad, Rocket</p>
+                </div>
+            </div>
+            
+            <button class="pay-now-btn" id="payNowBtn">Confirm & Place Order</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Ambrosia Express</h3>
+                <p>Bringing the authentic taste of Ambrosia Restaurant directly to you. Order your favorite Continental, Bangladeshi, Chinese, and Thai dishes online.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact & Location</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jibon Bima Bhaban, 1053, SK. Mujib Road, Agrabad, Chittagong.</p>
+                <p><i class="fas fa-phone"></i> +88-02-333313576 +88-02-333313460 +88-01713143670</p>
+                <p><i class="fas fa-clock"></i> Open Daily: 11:00 AM - 11:00 PM</p>
+            </div>
+            <div class="footer-col" id="services">
+                <h3>Our Services</h3>
+                <p>• Take Away & Delivery</p>
+                <p>• Outside Catering</p>
+                <p>• Party & Event Arrangements</p>
+                <p>• Conference Facilities</p>
+                <p>• Kids Entertainment</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; @2026 Ambrosia Restaurant Ltd. All rights reserved by Ayesha</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== MENU DATA (from Ambrosia's cuisine types) ==========
+        const menuData = [
+            { id: 1, name: "Beef Steak", category: "continental", price: 850, desc: "Juicy grilled beef steak with pepper sauce and vegetables.", img: "images/beef-stick.webp" },
+            { id: 2, name: "Tofa", category: "bangladeshi", price: 320, desc: "with tender chicken pieces and spices.", img: "images/tofa.webp" },
+            { id: 3, name: "Lobster", category: "chinese", price: 380, desc: "lobster in tangy sweet and sour sauce.", img: "images/lobster.webp" },
+            { id: 4, name: "Alfredo Chicken Pasta", category: "thai", price: 420, desc: "Spicy chicken pasta with sauce.", img: "images/alfredo-chicken-pasta.webp" },
+            { id: 5, name: "Tandori Chicken", category: "continental", price: 650, desc: "Chicken with herbs and lemon butter sauce.", img: "images/tandoori-chicken.webp" },
+            { id: 6, name: "Shrimp Cocktail", category: "bangladeshi", price: 550, desc: "fish cooked in mustard sauce with traditional spices.", img: "images/shrim-cocktail.webp" },
+            { id: 7, name: "Stick D-costa", category: "chinese", price: 450, desc: "Fried rice with mixed vegetables, prawn, and stick.", img: "images/steak-d-costa.webp" },
+            { id: 8, name: "Chicken Flat", category: "thai", price: 350, desc: "Fried rice with Chicken curry, lemongrass, and mixed Vegetables.", img: "images/chicken-flat.webp" },
+            { id: 9, name: "Rib Stick", category: "continental", price: 280, desc: "Triple decker sandwich with chicken, bacon, lettuce, and mayo.", img: "images/rib-eye-steak.webp" },
+            { id: 10, name: "Greek BBQ Lamp", category: "bangladeshi", price: 480, desc: "Layered marinated beef with fragrant rice, slow-cooked.", img: "images/greek-bbq-lamp.webp" },
+            { id: 11, name: "Chicken Satey", category: "chinese", price: 320, desc: "Stir-fried noodles with vegetables and chicken.", img: "images/chicken-satay.webp" },
+            { id: 12, name: "Chicken Sashlik", category: "thai", price: 400, desc: "Stir-fried Chicken With Vegetable and peanuts.", img: "images/chicken-shashlik.webp" }
+        ];
+
+        // ========== STATE VARIABLES ==========
+        let cart = JSON.parse(localStorage.getItem('ambrosiaCart')) || [];
+        let selectedPayment = null;
+
+        // ========== INITIALIZE PAGE ==========
+        function initPage() {
+            renderMenu();
+            updateCartUI();
+            setupEventListeners();
+        }
+
+        // ========== RENDER MENU ==========
+        function renderMenu(filter = 'all') {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = '';
+            
+            const filtered = filter === 'all' ? menuData : menuData.filter(item => item.category === filter);
+            
+            filtered.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'menu-item';
+                itemEl.innerHTML = `
+                    <div class="item-img" style="background-image: url('${item.img}')"></div>
+                    <div class="item-details">
+                        <div class="item-title">
+                            <span>${item.name}</span>
+                            <span class="item-price">৳${item.price}</span>
+                        </div>
+                        <p class="item-desc">${item.desc}</p>
+                        <button class="add-to-cart" data-id="${item.id}">Add to Cart</button>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+            
+            // Add event listeners to new buttons
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    addToCart(id);
+                });
+            });
+        }
+
+        // ========== CART FUNCTIONS ==========
+        function addToCart(itemId) {
+            const item = menuData.find(i => i.id === itemId);
+            const existing = cart.find(i => i.id === itemId);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartUI();
+            showNotification(`${item.name} added to cart!`);
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 1) removeFromCart(itemId);
+                else saveCart();
+                updateCartUI();
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('ambrosiaCart', JSON.stringify(cart));
+        }
+
+        function calculateTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        // ========== UPDATE CART UI ==========
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            // Update cart items
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align: center; margin-top: 50px; color: #888;">Your cart is empty</p>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>৳${item.price} × ${item.quantity} = ৳${item.price * item.quantity}</p>
+                            <div class="cart-item-controls">
+                                <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                                <button onclick="removeFromCart(${item.id})" style="margin-left: 15px; color: #ff4444;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Update total
+            document.getElementById('cartTotal').textContent = calculateTotal();
+        }
+
+        // ========== CHECKOUT & PAYMENT ==========
+        function showNotification(msg) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+                background: var(--primary); color: white; padding: 15px 25px;
+                border-radius: 50px; z-index: 3000; font-weight: bold;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: fadeInOut 3s;
+            `;
+            notification.textContent = msg;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // ========== EVENT LISTENERS SETUP ==========
+        function setupEventListeners() {
+            // Category buttons
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    renderMenu(this.dataset.category);
+                });
+            });
+            
+            // Cart toggle
+            document.getElementById('cartToggle').addEventListener('click', () => {
+                document.getElementById('cartSidebar').classList.add('open');
+            });
+            
+            document.getElementById('closeCart').addEventListener('click', () => {
+                document.getElementById('cartSidebar').classList.remove('open');
+            });
+            
+            // Checkout flow
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert('Your cart is empty. Add some items first!');
+                    return;
+                }
+                document.getElementById('cartSidebar').classList.remove('open');
+                document.getElementById('modalTotal').textContent = calculateTotal();
+                document.getElementById('checkoutModal').classList.add('open');
+            });
+            
+            // Close modal
+            document.getElementById('closeModal').addEventListener('click', () => {
+                document.getElementById('checkoutModal').classList.remove('open');
+            });
+            
+            // Payment selection
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPayment = this.dataset.method;
+                });
+            });
+            
+            // Final payment
+            document.getElementById('payNowBtn').addEventListener('click', () => {
+                if (!selectedPayment) {
+                    alert('Please select a payment method.');
+                    return;
+                }
+                
+                // In a real app, you would integrate payment gateway here
+                // This is a simulation
+                const orderId = 'AMB' + Date.now().toString().slice(-6);
+                const total = calculateTotal();
+                
+                document.getElementById('checkoutModal').classList.remove('open');
+                
+                showNotification(`Order #${orderId} placed successfully!`);
+                
+                // Clear cart
+                cart = [];
+                saveCart();
+                updateCartUI();
+                
+                // Show confirmation
+                setTimeout(() => {
+                    alert(`✅ Order Confirmed!\n\nOrder ID: ${orderId}\nAmount: ৳${total}\nPayment: ${selectedPayment.toUpperCase()}\n\nYour food will be delivered to the address on file. Thank you!`);
+                }, 500);
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                const modal = document.getElementById('checkoutModal');
+                if (e.target === modal) modal.classList.remove('open');
+            });
+        }
+
+        // ========== INITIALIZE ON LOAD ==========
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
